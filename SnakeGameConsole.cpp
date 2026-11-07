@@ -11,7 +11,7 @@
 #include <conio.h>	 // For _kbhit() and _getch() functions to handle keyboard input
 #include <Windows.h> // For console cursor manipulation
 #else
-#include <ncurses.h> // For macos terminal manipulation
+#include <ncurses.h> // Terminal manipulation for other platforms
 #endif
 
 #include <string>
@@ -20,7 +20,7 @@
 const int WIDTH = 40;
 const int HEIGHT = 20;
 
-// We do NOT need the screen buffer, ncurses handles all on macOS
+// We do NOT need the screen buffer, ncurses handles all
 #ifdef IS_WINDOWS
 /* Screen data */
 char screen[HEIGHT][WIDTH];
@@ -215,8 +215,8 @@ void drawScore()
 	Draws the screen by printing the contents of the screen array to the console.
 
 	This function has different approaches for the platforms:
-	On Windows draws the screen data,
-	On macOS refreshes the ncurses buffer.
+	On Windows, draws the screen data,
+	On other platforms, refreshes the ncurses buffer.
 	But logic is the same: draw the buffer.
 */
 void drawScreen()
